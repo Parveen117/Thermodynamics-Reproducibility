@@ -146,6 +146,8 @@ maximum sound-bulk relative error     1.9050453295659672e-16
 maximum normalized Pluecker residual  3.533498065462128e-17
 ```
 
+**20 December 2026 replay correction:** the historical T01C JSON reference is unchanged and its canonical SHA-256 is checked independently. Floating-point EOS solver differences in the failed CI run reached approximately 7.54e-11 relative on nonzero response values, with all scientific verdicts unchanged. [Replay verifier](scripts/verify_t01c_replay.py) checks the exact grid, version, schema, provenance, statuses, and all original physical/identity thresholds, plus a 1e-9 relative bound on positive response readings and field-specific near-zero absolute bounds (1e-13 closure/sound, 1e-18 raw Pluecker, 1e-14 normalized Pluecker). Fresh raw output is retained separately in the CI artifact, not used to overwrite the reference. The synthetic certificate remains byte-exact. This is bounded numerical reproducibility of the common-EOS control, not new experimental evidence.
+
 ## Reproduce
 
 ```bash
@@ -164,3 +166,4 @@ The ThermoML workflows download the pinned NIST archive, verify its SHA-256, ext
 ## Second campaign
 
 `T02_RAMAN_THERMAL_HYSTERESIS` — independent re-analysis of the graphene Raman thermal-cycle data behind the paper's Table V (raw Horiba exports included, manifest-hashed). Paper loop areas reproduce; the loop does not close at 300 K, so reversible curvature is **not established**; a predeclared cycle-2 decision rule is pinned in the certificate. See `results/T02_RESULT.md`.
+

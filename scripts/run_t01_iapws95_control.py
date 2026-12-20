@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -20,6 +21,9 @@ CONTROL_POINTS = [
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path("results/T01C_IAPWS95_CONTROL.json"))
+    args = parser.parse_args()
     point_results = [
         iapws_point_control(temperature_K, pressure_MPa).to_dict()
         for temperature_K, pressure_MPa in CONTROL_POINTS
@@ -41,7 +45,7 @@ def main() -> int:
         ),
     }
 
-    output = Path("results/T01C_IAPWS95_CONTROL.json")
+    output = args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(certificate, indent=2, sort_keys=True) + "\n")
     print(json.dumps(certificate, indent=2, sort_keys=True))
@@ -50,3 +54,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
