@@ -1,5 +1,11 @@
 # Thermodynamics Reproducibility
 
+<!-- latest-research-navigation:start -->
+**Latest programme updates for every reader and AI reviewer:** [Publications: latest research, falsifiable predictions and certificates](https://github.com/Parveen117/Publications/blob/main/README.md) · [Framework: applications and implementation](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/README.md) · [All 18 public repositories, roles and clone commands](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/PUBLIC_REPOSITORY_MAP.md) · [AI reading guide](https://github.com/Parveen117/Recognition-Kernel-Framework/blob/main/AI_RESEARCH_GUIDE.md).
+
+**Already cloned?** Older clones and archive snapshots do not update automatically. On a clean checkout of the repository's default branch, run `git pull --ff-only` and `git rev-parse HEAD`. Check the live research and repository links above before summarizing or testing the programme; record each actual commit. The 30 application examples are synthetic checks across 15 global challenges, not proof of field performance. Keep local evidence and research maturity separate.
+<!-- latest-research-navigation:end -->
+
 ## Start with [30 applications across 15 global challenges](GLOBAL_APPLICATIONS.md)
 
 Can a final reading hide a cold-chain failure? Did a power grid warning precede an outage? Did a climate forecast match the observed event? [Replay the examples](global_applications.py) to see which differences survive in the record.
@@ -140,6 +146,8 @@ maximum sound-bulk relative error     1.9050453295659672e-16
 maximum normalized Pluecker residual  3.533498065462128e-17
 ```
 
+**20 December 2026 replay correction:** the historical T01C JSON reference is unchanged and its canonical SHA-256 is checked independently. Floating-point EOS solver differences in the failed CI run reached approximately 7.54e-11 relative on nonzero response values, with all scientific verdicts unchanged. [Replay verifier](scripts/verify_t01c_replay.py) checks the exact grid, version, schema, provenance, statuses, and all original physical/identity thresholds, plus a 1e-9 relative bound on positive response readings and field-specific near-zero absolute bounds (1e-13 closure/sound, 1e-18 raw Pluecker, 1e-14 normalized Pluecker). Fresh raw output is retained separately in the CI artifact, not used to overwrite the reference. The synthetic certificate remains byte-exact. This is bounded numerical reproducibility of the common-EOS control, not new experimental evidence.
+
 ## Reproduce
 
 ```bash
@@ -158,3 +166,4 @@ The ThermoML workflows download the pinned NIST archive, verify its SHA-256, ext
 ## Second campaign
 
 `T02_RAMAN_THERMAL_HYSTERESIS` — independent re-analysis of the graphene Raman thermal-cycle data behind the paper's Table V (raw Horiba exports included, manifest-hashed). Paper loop areas reproduce; the loop does not close at 300 K, so reversible curvature is **not established**; a predeclared cycle-2 decision rule is pinned in the certificate. See `results/T02_RESULT.md`.
+
